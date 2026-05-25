@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Now — 0xramsec">
+
+  <div style="max-width:620px;">
+
+    <div style="margin-bottom:3rem;">
+      <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:0.75rem; display:flex; align-items:center; gap:8px;">
+        <span style="display:inline-block; width:24px; height:1px; background:var(--accent);"></span>
+        now
+      </div>
+      <h1 style="font-size:42px; font-weight:800; letter-spacing:-0.02em; color:#e8e6e0; margin-bottom:0.75rem;">What I'm doing now.</h1>
+      <p style="font-family:var(--font-serif); font-style:italic; font-size:15px; color:#555;">
+        A snapshot of where I am and what matters to me right now.
+      </p>
+    </div>
+
+    <div class="now-content">
+
+      <div class="now-section">
+        <h2>Who I am</h2>
+        <p>
+          Write something honest here. Where you're from, what got you into security,
+          what kind of person you are outside of a screen. Keep it real — this is the
+          part people actually remember.
+        </p>
+      </div>
+
+      <div class="now-section">
+        <h2>Where I am right now</h2>
+        <p>
+          Currently studying cybersecurity at [your institution]. In my [year] year,
+          focused on building real skills rather than just passing exams.
+        </p>
+      </div>
+
+      <div class="now-section">
+        <h2>What I'm learning</h2>
+        <p>
+          Actively working through machines on HackTheBox and TryHackMe. Studying toward
+          [your cert]. Lately I've been going deep on [specific topic that genuinely
+          interests you right now].
+        </p>
+      </div>
+
+      <div class="now-section">
+        <h2>What I'm building</h2>
+        <p>
+          This portfolio. A habit of writing about what I learn. Eventually, tools that
+          solve problems I actually run into.
+        </p>
+      </div>
+
+      <div class="now-section">
+        <h2>Values</h2>
+        <p>
+          Write what actually matters to you here — not what sounds good. Why security
+          specifically? What do you believe about how this field should work? What kind
+          of professional do you want to be?
+        </p>
+      </div>
+
+      <div class="now-section">
+        <h2>Where I want to be</h2>
+        <p>
+          In the next year or two: [your honest goal — internship, specific role,
+          specific skill level]. Not chasing titles, chasing competence.
+        </p>
+      </div>
+
+      <div style="margin-top:3rem; padding-top:1.5rem; border-top:0.5px solid #1e1e1e;">
+        <span style="font-family:var(--font-mono); font-size:11px; color:#444;">
+          // last updated — May 2026
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+</BaseLayout>
+
+<style>
+  .now-content { color: #aaa; font-size: 16px; line-height: 1.8; }
+  .now-section { margin-bottom: 2.5rem; }
+  .now-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    font-style: normal;
+  }
+  .now-section p { margin: 0; }
+  .now-section a { color: #1D9E75; text-decoration: underline; text-underline-offset: 3px; }
+</style>

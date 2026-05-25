@@ -1,0 +1,49 @@
+---
+import BaseLayout from './BaseLayout.astro';
+const { frontmatter } = Astro.props;
+---
+<BaseLayout title={frontmatter.title}>
+
+  <div style="max-width:620px; margin:0 auto;">
+
+    <div style="margin-bottom:2.5rem;">
+      <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:1rem; display:flex; align-items:center; gap:8px;">
+        <a href="/writing" style="color:var(--accent);">← writing</a>
+      </div>
+      <h1 style="font-size:36px; font-weight:800; letter-spacing:-0.02em; line-height:1.1; color:#e8e6e0; margin-bottom:1rem;">
+        {frontmatter.title}
+      </h1>
+      <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+        <span style="font-family:var(--font-mono); font-size:11px; color:#444;">
+          {new Date(frontmatter.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+        </span>
+        <div style="display:flex; gap:6px;">
+          {frontmatter.tags.map((tag: string) => (
+            <span style="font-family:var(--font-mono); font-size:10px; padding:3px 8px; border-radius:4px; border:0.5px solid #0F6E56; color:#5DCAA5; background:#04342C;">{tag}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <slot />
+    </div>
+
+  </div>
+
+</BaseLayout>
+
+<style>
+  .prose { color: #aaa; line-height: 1.8; font-size: 16px; }
+  .prose h2 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; color: #e8e6e0; margin: 2rem 0 0.75rem; }
+  .prose h3 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 600; color: #e8e6e0; margin: 1.5rem 0 0.5rem; }
+  .prose p { margin-bottom: 1.25rem; }
+  .prose a { color: #1D9E75; text-decoration: underline; text-underline-offset: 3px; }
+  .prose code { font-family: 'DM Mono', monospace; font-size: 13px; background: #161616; border: 0.5px solid #2a2a2a; padding: 2px 6px; border-radius: 4px; color: #5DCAA5; }
+  .prose pre { background: #161616; border: 0.5px solid #2a2a2a; border-radius: 8px; padding: 1.25rem; overflow-x: auto; margin-bottom: 1.25rem; }
+  .prose pre code { background: none; border: none; padding: 0; color: #e8e6e0; }
+  .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.25rem; }
+  .prose li { margin-bottom: 0.4rem; }
+  .prose strong { color: #e8e6e0; font-weight: 500; }
+  .prose blockquote { border-left: 2px solid #1D9E75; padding-left: 1rem; color: #666; font-style: italic; margin: 1.5rem 0; }
+</style>

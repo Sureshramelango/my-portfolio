@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="404 — 0xramsec">
+
+  <div style="max-width:620px; padding-top:4rem;">
+
+    <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:0.75rem; display:flex; align-items:center; gap:8px;">
+      <span style="display:inline-block; width:24px; height:1px; background:var(--accent);"></span>
+      error
+    </div>
+
+    <h1 style="font-size:42px; font-weight:800; letter-spacing:-0.02em; color:#e8e6e0; margin-bottom:1rem;">404.</h1>
+
+    <div style="background:#161616; border:0.5px solid #2a2a2a; border-radius:12px; padding:1.25rem; font-family:var(--font-mono); font-size:12px; line-height:1.9; margin-bottom:2rem;">
+      <div style="display:flex; align-items:center; gap:6px; margin-bottom:1rem; padding-bottom:0.75rem; border-bottom:0.5px solid #2a2a2a;">
+        <span style="width:8px; height:8px; border-radius:50%; background:#3a3a3a; display:inline-block;"></span>
+        <span style="width:8px; height:8px; border-radius:50%; background:#3a3a3a; display:inline-block;"></span>
+        <span style="width:8px; height:8px; border-radius:50%; background:#3a3a3a; display:inline-block;"></span>
+        <span style="font-size:10px; letter-spacing:0.1em; color:#444; margin-left:4px; text-transform:uppercase;">bash</span>
+      </div>
+      <div style="color:#555;"><span style="color:var(--accent);">$</span> curl -I {Astro.url.pathname}</div>
+      <div style="color:#e8e6e0;">HTTP/1.1 <span style="color:#E24B4A;">404 Not Found</span></div>
+      <div style="color:#555; margin-top:8px;"><span style="color:var(--accent);">$</span> cat error.log</div>
+      <div style="color:#444;">page not found — it may have moved</div>
+      <div style="color:#444;">or never existed in the first place</div>
+      <div style="color:#555; margin-top:8px;"><span style="color:var(--accent);">$</span> <span style="opacity:0.4;">▋</span></div>
+    </div>
+
+    <div style="display:flex; gap:1.5rem;">
+      <a href="/" style="font-family:var(--font-mono); font-size:12px; color:var(--accent);">cd ~/ →</a>
+      <a href="/writing" style="font-family:var(--font-mono); font-size:12px; color:#444;">cd writing →</a>
+      <a href="/contact" style="font-family:var(--font-mono); font-size:12px; color:#444;">cd contact →</a>
+    </div>
+
+  </div>
+
+</BaseLayout>
