@@ -41,6 +41,17 @@ const { title = "0xramsec — Security & Writing" } = Astro.props;
     --max-width: 100%;
   }
 }
+@media (max-width: 640px) {
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .hero-name {
+    font-size: 40px !important;
+  }
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
 </style>
 </head>
 <body>
