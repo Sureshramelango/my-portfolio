@@ -21,7 +21,7 @@ const posts = (await getCollection('posts'))
       </div>
 
       <h1 style="font-size:52px; font-weight:800; line-height:1.05; letter-spacing:-0.02em; margin-bottom:1rem; color:#e8e6e0;">
-        Your<br>Name.
+        Sureshram<br>Elango.
       </h1>
 
       <p style="font-family:var(--font-serif); font-style:italic; font-size:16px; color:#666; line-height:1.6; margin-bottom:1.5rem; max-width:260px;">
@@ -43,13 +43,13 @@ const posts = (await getCollection('posts'))
         <span style="font-size:10px; letter-spacing:0.1em; color:#444; margin-left:4px; text-transform:uppercase;">whoami.sh</span>
       </div>
       <div style="color:#555;"><span style="color:var(--accent);">$</span> whoami</div>
-      <div style="color:#e8e6e0;">yourhandle</div>
+      <div style="color:#e8e6e0;">0xramsec</div>
       <div style="color:#555; margin-top:8px;"><span style="color:var(--accent);">$</span> cat focus.txt</div>
       <div style="color:#e8e6e0;">network security, CTFs,</div>
       <div style="color:#e8e6e0;">web app pentesting</div>
       <div style="color:#555; margin-top:8px;"><span style="color:var(--accent);">$</span> ls certs/</div>
       <div style="color:#e8e6e0;">CompTIA_Sec+.pem &nbsp;<span style="color:#444; font-size:11px;"># studying</span></div>
-      <div style="color:#e8e6e0;">CEH_in_progress.pem</div>
+      <div style="color:#e8e6e0;">AWS_Security_in_progress.pem</div>
       <div style="color:#555; margin-top:8px;"><span style="color:var(--accent);">$</span> <span style="opacity:0.4;">▋</span></div>
     </div>
   </section>
@@ -64,7 +64,7 @@ const posts = (await getCollection('posts'))
       </p>
     ) : (
       posts.map((post: Post, i: number) => (
-        <a href={`/writing/${post.slug}`} style="display:grid; grid-template-columns:48px 1fr auto; align-items:start; gap:1rem; padding:1rem 0; border-bottom:0.5px solid #1e1e1e;">
+        <a href={`/writing/${post.id}`} style="display:grid; grid-template-columns:48px 1fr auto; align-items:start; gap:1rem; padding:1rem 0; border-bottom:0.5px solid #1e1e1e;">
           <span style="font-family:var(--font-mono); font-size:11px; color:#444; padding-top:3px;">
             {String(i + 1).padStart(2, '0')}
           </span>
