@@ -12,7 +12,7 @@ const posts = (await getCollection('posts'))
 <BaseLayout>
 
   <!-- Hero -->
-  <section style="display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:start; margin-bottom:4rem;">
+ <section style="display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:start; margin-bottom:4rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
     
     <div>
       <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:0.75rem; display:flex; align-items:center; gap:8px;">
@@ -91,7 +91,7 @@ const posts = (await getCollection('posts'))
   <!-- Skills -->
   <div style="font-family:var(--font-mono); font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:#444; margin-bottom:1rem;">tools &amp; skills</div>
 
-  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:8px;"></div>
     {[
       { name: 'Wireshark', sub: 'network analysis', pct: 85 },
       { name: 'Burp Suite', sub: 'web app testing', pct: 70 },
