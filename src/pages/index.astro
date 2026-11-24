@@ -3,11 +3,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 type Post = CollectionEntry<'posts'>;
+type Project = CollectionEntry<'projects'>;
 
 const posts = (await getCollection('posts'))
   .filter((p: Post) => !p.data.draft)
   .sort((a: Post, b: Post) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
+
+const projects = (await getCollection('projects'))
+  .filter((p: Project) => !p.data.draft)
+  .sort((a: Project, b: Project) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const certs = ['CompTIA Security+', 'Google Cybersecurity'];
+const frameworks = ['MITRE ATT&CK', 'OWASP Top 10', 'NIST CSF', 'OT / ICS security'];
 ---
 <BaseLayout>
 
@@ -54,60 +63,116 @@ const posts = (await getCollection('posts'))
     </div>
   </section>
 
-  <!-- Recent Writing -->
-  <div style="font-family:var(--font-mono); font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:#444; margin-bottom:1rem;">recent writing</div>
+  <!-- Selected work -->
+  <div class="label">selected work</div>
 
-  <div style="margin-bottom:3rem;">
-    {posts.length === 0 ? (
-      <p style="font-family:var(--font-mono); font-size:13px; color:#444; padding:1rem 0;">
-        // no posts yet — check back soon
-      </p>
-    ) : (
-      posts.map((post: Post, i: number) => (
-        <a href={`/writing/${post.id}`} style="display:grid; grid-template-columns:48px 1fr auto; align-items:start; gap:1rem; padding:1rem 0; border-bottom:0.5px solid #1e1e1e;">
-          <span style="font-family:var(--font-mono); font-size:11px; color:#444; padding-top:3px;">
-            {String(i + 1).padStart(2, '0')}
-          </span>
-          <div>
-            <p style="font-size:15px; font-weight:500; color:#e8e6e0; margin-bottom:4px; line-height:1.3;">{post.data.title}</p>
-            <span style="font-family:var(--font-mono); font-size:11px; color:#444;">
-              {post.data.date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })} · {post.data.description}
-            </span>
-          </div>
-          <div style="display:flex; gap:6px; align-items:center;">
-            {post.data.tags.slice(0,1).map((tag: string) => (
-              <span style="font-family:var(--font-mono); font-size:10px; padding:3px 8px; border-radius:4px; border:0.5px solid #0F6E56; color:#5DCAA5; background:#04342C; white-space:nowrap;">{tag}</span>
+  <div class="work-grid">
+    {projects.map((project: Project) => (
+      <a href={`/projects/${project.id}`} class="work-card">
+        <div>
+          <p class="work-title">{project.data.title}</p>
+          <p class="work-summary">{project.data.summary}</p>
+        </div>
+        <div>
+          <div class="work-tags">
+            {project.data.tags.slice(0, 2).map((tag: string) => (
+              <span class="tag">{tag}</span>
             ))}
           </div>
-        </a>
-      ))
-    )}
-
-    <a href="/writing" style="display:inline-flex; align-items:center; gap:6px; font-family:var(--font-mono); font-size:11px; color:#444; margin-top:1rem; letter-spacing:0.06em;">
-      all posts →
-    </a>
-  </div>
-
-  <!-- Skills -->
-  <div style="font-family:var(--font-mono); font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:#444; margin-bottom:1rem;">tools &amp; skills</div>
-
-  <div class="skills-grid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
-    {[
-      { name: 'Wireshark', sub: 'network analysis', pct: 85 },
-      { name: 'Burp Suite', sub: 'web app testing', pct: 70 },
-      { name: 'Nmap / Nessus', sub: 'recon & scanning', pct: 75 },
-      { name: 'Python', sub: 'scripting & automation', pct: 80 },
-      { name: 'Linux / bash', sub: 'daily driver', pct: 90 },
-      { name: 'CTF platforms', sub: 'HTB · TryHackMe', pct: 65 },
-    ].map(skill => (
-      <div style="background:#161616; border:0.5px solid #2a2a2a; border-radius:8px; padding:0.75rem;">
-        <div style="font-family:var(--font-mono); font-size:11px; font-weight:500; color:#e8e6e0; margin-bottom:3px;">{skill.name}</div>
-        <div style="font-family:var(--font-mono); font-size:10px; color:#444; margin-bottom:8px;">{skill.sub}</div>
-        <div style="height:2px; background:#2a2a2a; border-radius:2px; overflow:hidden;">
-          <div style={`width:${skill.pct}%; height:100%; background:var(--accent); border-radius:2px;`}></div>
+          <span class="work-link">read writeup →</span>
         </div>
-      </div>
+      </a>
     ))}
   </div>
 
+  <a href="/projects" class="more-link">all projects →</a>
+
+  <!-- Recent writing: only shows once there are real posts -->
+  {posts.length > 0 && (
+    <>
+      <div class="label" style="margin-top:3rem;">recent writing</div>
+      <div>
+        {posts.map((post: Post, i: number) => (
+          <a href={`/writing/${post.id}`} class="post-row">
+            <span style="font-family:var(--font-mono); font-size:11px; color:#444; padding-top:3px;">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <p style="font-size:15px; font-weight:500; color:#e8e6e0; margin-bottom:4px; line-height:1.3;">{post.data.title}</p>
+              <span style="font-family:var(--font-mono); font-size:11px; color:#444;">
+                {post.data.date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })} · {post.data.description}
+              </span>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              {post.data.tags.slice(0, 1).map((tag: string) => (
+                <span class="tag">{tag}</span>
+              ))}
+            </div>
+          </a>
+        ))}
+      </div>
+      <a href="/writing" class="more-link">all posts →</a>
+    </>
+  )}
+
+  <!-- Certs and frameworks -->
+  <div class="label" style="margin-top:3rem;">certified and fluent in</div>
+
+  <div style="display:flex; flex-wrap:wrap; gap:8px;">
+    {certs.map((c: string) => (
+      <span class="chip chip-cert">{c}</span>
+    ))}
+    {frameworks.map((f: string) => (
+      <span class="chip">{f}</span>
+    ))}
+  </div>
+
+  <!-- Call to action -->
+  <section class="cta">
+    <h2 class="cta-title">Open to full-time security roles.</h2>
+    <p class="cta-sub">Pentesting, AppSec, and SOC work. Based in Houston, open to relocating anywhere in the US.</p>
+    <div class="cta-buttons">
+      <a href="/resume.pdf" target="_blank" rel="noopener" class="btn btn-primary">download resume ↓</a>
+      <a href="mailto:sureshrame@proton.me" class="btn">email me</a>
+      <a href="https://linkedin.com/in/sureshramelango" target="_blank" rel="noopener" class="btn">linkedin</a>
+    </div>
+  </section>
+
 </BaseLayout>
+
+<style>
+  .label { font-family:var(--font-mono); font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:#444; margin-bottom:1rem; }
+  .tag { font-family:var(--font-mono); font-size:10px; padding:3px 8px; border-radius:4px; border:0.5px solid #0F6E56; color:#5DCAA5; background:#04342C; white-space:nowrap; }
+
+  .work-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; }
+  .work-card { display:flex; flex-direction:column; justify-content:space-between; gap:1.25rem; background:#161616; border:0.5px solid #2a2a2a; border-radius:12px; padding:1rem; transition:border-color 0.15s; }
+  .work-card:hover { border-color:#0F6E56; }
+  .work-title { font-size:14px; font-weight:500; color:#e8e6e0; line-height:1.35; margin-bottom:0.5rem; }
+  .work-summary { font-family:var(--font-mono); font-size:11px; color:#555; line-height:1.7; }
+  .work-tags { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:0.75rem; }
+  .work-link { font-family:var(--font-mono); font-size:11px; color:var(--accent); }
+
+  .more-link { display:inline-block; font-family:var(--font-mono); font-size:11px; color:#444; margin-top:1rem; letter-spacing:0.06em; }
+
+  .post-row { display:grid; grid-template-columns:48px 1fr auto; align-items:start; gap:1rem; padding:1rem 0; border-bottom:0.5px solid #1e1e1e; }
+
+  .chip { font-family:var(--font-mono); font-size:11px; padding:6px 12px; border-radius:4px; border:0.5px solid #2a2a2a; color:#888; }
+  .chip-cert { border-color:#0F6E56; color:#5DCAA5; background:#04342C; }
+
+  .cta { margin-top:4rem; padding:2.5rem 1.5rem; border:0.5px solid #2a2a2a; border-radius:12px; background:#161616; text-align:center; }
+  .cta-title { font-size:24px; font-weight:800; letter-spacing:-0.02em; color:#e8e6e0; margin-bottom:0.5rem; }
+  .cta-sub { font-family:var(--font-mono); font-size:12px; color:#555; line-height:1.7; margin-bottom:1.5rem; }
+  .cta-buttons { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .btn { font-family:var(--font-mono); font-size:12px; padding:9px 16px; border-radius:6px; border:0.5px solid #2a2a2a; color:#e8e6e0; transition:border-color 0.15s; }
+  .btn:hover { border-color:#0F6E56; }
+  .btn-primary { background:#1D9E75; border-color:#1D9E75; color:#0e0e0e; font-weight:500; }
+  .btn-primary:hover { background:#0F6E56; border-color:#0F6E56; color:#e8e6e0; }
+
+  @media (max-width: 640px) {
+    .work-grid { grid-template-columns:1fr; }
+    .post-row { grid-template-columns:32px 1fr; }
+    .post-row > div:last-child { display:none; }
+    .cta { padding:2rem 1rem; }
+    .cta-title { font-size:20px; }
+  }
+</style>

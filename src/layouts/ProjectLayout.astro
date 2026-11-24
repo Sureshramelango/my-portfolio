@@ -1,0 +1,51 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+const { title, summary, year, role, tags, github } = Astro.props;
+---
+<BaseLayout title={`${title} — 0xramsec`}>
+
+  <div style="max-width:620px; margin:0 auto;">
+
+    <div style="margin-bottom:2.5rem;">
+      <a href="/projects" style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); display:inline-block; margin-bottom:1rem;">← projects</a>
+
+      <h1 style="font-size:36px; font-weight:800; letter-spacing:-0.02em; line-height:1.1; color:#e8e6e0; margin-bottom:1rem;">{title}</h1>
+
+      <p style="font-family:var(--font-serif); font-style:italic; font-size:16px; color:#666; line-height:1.6; margin-bottom:1.25rem;">{summary}</p>
+
+      <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+        <span style="font-family:var(--font-mono); font-size:11px; color:#555;">{year} · {role}</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          {tags.map((tag: string) => (
+            <span style="font-family:var(--font-mono); font-size:10px; padding:3px 8px; border-radius:4px; border:0.5px solid #0F6E56; color:#5DCAA5; background:#04342C;">{tag}</span>
+          ))}
+        </div>
+        {github && (
+          <a href={github} target="_blank" rel="noopener" style="font-family:var(--font-mono); font-size:11px; color:var(--accent);">github →</a>
+        )}
+      </div>
+    </div>
+
+    <div class="project-body">
+      <slot />
+    </div>
+
+  </div>
+
+</BaseLayout>
+
+<style is:global>
+  .project-body { color: #aaa; line-height: 1.8; font-size: 16px; }
+  .project-body h2 { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; color: #e8e6e0; margin: 2.25rem 0 0.75rem; }
+  .project-body h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 600; color: #e8e6e0; margin: 1.5rem 0 0.5rem; }
+  .project-body p { margin-bottom: 1.25rem; }
+  .project-body a { color: #1D9E75; text-decoration: underline; text-underline-offset: 3px; }
+  .project-body code { font-family: 'DM Mono', monospace; font-size: 13px; background: #161616; border: 0.5px solid #2a2a2a; padding: 2px 6px; border-radius: 4px; color: #5DCAA5; }
+  .project-body pre { background: #161616; border: 0.5px solid #2a2a2a; border-radius: 8px; padding: 1.25rem; overflow-x: auto; margin-bottom: 1.25rem; }
+  .project-body pre code { background: none; border: none; padding: 0; color: #e8e6e0; }
+  .project-body ul, .project-body ol { padding-left: 1.5rem; margin-bottom: 1.25rem; }
+  .project-body li { margin-bottom: 0.4rem; }
+  .project-body strong { color: #e8e6e0; font-weight: 500; }
+  .project-body blockquote { border-left: 2px solid #1D9E75; padding-left: 1rem; color: #666; font-style: italic; margin: 0 0 1.25rem; }
+</style>
