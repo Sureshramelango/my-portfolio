@@ -8,33 +8,38 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const timeline = [
   {
-    when: '',
-    title: 'Security internship',
-    org: 'W-Industries',
-    detail: 'Rockwell Automation PLCs, industrial protocols (Modbus, EtherNet/IP, DNP3) and SCADA environments.',
+    when: 'Sep 2026 – present',
+    title: 'Cybersecurity Intern (Volunteer)',
+    org: 'Changing the Present · Remote',
+    detail: 'Helped build a security awareness program for staff and volunteers on phishing and password hygiene. Supported staff in Google Workspace with account setup and access, and helped build and configure Shopify e-commerce sites.',
   },
   {
-    when: '',
-    title: 'Security, IT support and developer intern',
-    org: 'Changing the Present',
-    detail: 'Basic security, IT support and developer work for a nonprofit.',
-  },
-  {
-    when: '2021',
-    title: 'Cybersecurity intern',
-    org: 'Knowledge Solutions India',
-    detail: 'Python-based security work, including a vulnerability scanner.',
+    when: 'Oct – Dec 2025',
+    title: 'OT Security Intern',
+    org: 'W-Industries · Spring, TX',
+    detail: 'Programmed and analyzed Rockwell Automation MicroLogix 1100 systems in RSLogix 500, and wrote Python scripts to read and write PLC memory registers. Analyzed industrial protocol traffic in Wireshark to identify protocol structures and data flows.',
   },
 ];
 
-const education = {
-  school: 'University of Houston',
-  degree: 'MS, Cybersecurity',
-  when: 'Graduated May 2026',
-  detail: 'GPA 3.8. Specialization in OT/ICS security.',
-};
+const education = [
+  {
+    when: '2024 – 2026',
+    school: 'University of Houston',
+    degree: 'MS, Cybersecurity',
+    detail: 'GPA 3.8 / 4.0.',
+  },
+  {
+    when: '2019 – 2023',
+    school: 'Anna University · Chennai, India',
+    degree: 'B.Tech, Information Technology',
+    detail: 'GPA 3.6 / 4.0.',
+  },
+];
 
-const certs = ['CompTIA Security+', 'Google Cybersecurity'];
+const certs = [
+  { name: 'CompTIA Security+ (SY0-701)', year: '2025' },
+  { name: 'Google Cybersecurity Professional Certificate', year: '2023' },
+];
 
 const links = [
   { sym: '@', name: 'Email', text: 'sureshrame@proton.me', href: 'mailto:sureshrame@proton.me' },
@@ -45,10 +50,19 @@ const links = [
 ];
 
 const toolkit = [
-  { group: 'Languages', items: ['Python', 'C', 'C++', 'Java'] },
-  { group: 'Offensive', items: ['Metasploit', 'Exploit development'] },
-  { group: 'Industrial', items: ['Rockwell PLCs', 'SCADA', 'Modbus', 'EtherNet/IP', 'DNP3'] },
-  { group: 'Frameworks', items: ['MITRE ATT&CK', 'OWASP Top 10', 'NIST CSF'] },
+  { group: 'Detection', items: ['Wazuh SIEM', 'Alert triage', 'Anomaly detection', 'Packet analysis'] },
+  { group: 'Network', items: ['TCP/IP', 'Routing & switching', 'Firewalls', 'IDS/IPS', 'DNS', 'VPN', 'Wireshark', 'Nmap'] },
+  { group: 'Frameworks', items: ['MITRE ATT&CK for ICS', 'NIST CSF'] },
+  { group: 'Code', items: ['Python', 'C/C++', 'Java', 'Bash'] },
+  { group: 'Systems', items: ['Windows', 'Linux'] },
+  { group: 'Offensive', items: ['Burp Suite', 'Metasploit'] },
+  { group: 'Industrial', items: ['Modbus TCP', 'EtherNet/IP', 'DNP3', 'Rockwell Automation', 'RSLogix 500', 'PLC programming'] },
+];
+
+const extras = [
+  { group: 'Languages', text: 'English, Tamil, French' },
+  { group: 'CTF practice', text: 'TryHackMe, top 1%' },
+  { group: 'Involvement', text: 'UH STEM SOS Squad' },
 ];
 ---
 <BaseLayout title="About — 0xramsec">
@@ -63,7 +77,7 @@ const toolkit = [
       </div>
       <h1 style="font-size:42px; font-weight:800; letter-spacing:-0.02em; color:#e8e6e0; margin-bottom:0.75rem;">Sureshram Elango.</h1>
       <p style="font-family:var(--font-serif); font-style:italic; font-size:16px; color:#555; line-height:1.6;">
-        Security engineer in the making. Houston, TX.
+        Security analyst. Houston, TX.
       </p>
     </div>
 
@@ -97,13 +111,17 @@ const toolkit = [
     <!-- Education -->
     <div class="block">
       <div class="label">education</div>
-      <div class="row">
-        <div class="when">{education.when}</div>
-        <div>
-          <p class="row-title">{education.degree}</p>
-          <p class="row-org">{education.school}</p>
-          <p class="row-detail">{education.detail}</p>
-        </div>
+      <div>
+        {education.map((e) => (
+          <div class="row">
+            <div class="when">{e.when}</div>
+            <div>
+              <p class="row-title">{e.degree}</p>
+              <p class="row-org">{e.school}</p>
+              <p class="row-detail">{e.detail}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
 
@@ -111,7 +129,7 @@ const toolkit = [
     <div class="block">
       <div class="label">certifications</div>
       <div class="chips">
-        {certs.map((c) => <span class="chip chip-cert">{c}</span>)}
+        {certs.map((c) => <span class="chip chip-cert">{c.name} · {c.year}</span>)}
       </div>
     </div>
 
@@ -125,6 +143,12 @@ const toolkit = [
             <div class="chips">
               {g.items.map((i) => <span class="chip">{i}</span>)}
             </div>
+          </div>
+        ))}
+        {extras.map((x) => (
+          <div class="tool-row">
+            <span class="tool-group">{x.group}</span>
+            <span class="extra-text">{x.text}</span>
           </div>
         ))}
       </div>
@@ -179,6 +203,7 @@ const toolkit = [
   .chip-cert { border-color:#0F6E56; color:#5DCAA5; background:#04342C; }
 
   .tool-row { display:grid; grid-template-columns:110px 1fr; gap:1rem; padding:0.75rem 0; border-bottom:0.5px solid #1e1e1e; align-items:start; }
+  .extra-text { font-family:var(--font-mono); font-size:12px; color:#888; padding-top:3px; }
   .tool-group { font-family:var(--font-mono); font-size:11px; color:#444; padding-top:6px; }
 
   .contact-intro { font-family:var(--font-serif); font-style:italic; font-size:15px; color:#555; line-height:1.7; margin-bottom:1rem; }
