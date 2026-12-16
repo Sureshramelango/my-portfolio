@@ -1,5 +1,18 @@
 ---
 const { title = "0xramsec — Security & Writing" } = Astro.props;
+
+// Current page, for the breadcrumb in the nav and the active menu link
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const crumb = pathname === '/' ? 'home' : pathname.slice(1);
+const navLinks = [
+  { href: '/', label: 'home' },
+  { href: '/about', label: 'about' },
+  { href: '/writing', label: 'writing' },
+  { href: '/projects', label: 'projects' },
+  { href: '/now', label: 'now' },
+];
+const isActive = (href: string) =>
+  href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/');
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -57,15 +70,19 @@ const { title = "0xramsec — Security & Writing" } = Astro.props;
 <body>
   <div style="max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem;">
     <nav style="display:flex; justify-content:space-between; align-items:center; padding: 1.25rem 0; flex-wrap:wrap; gap:1rem;border-bottom: 0.5px solid #2a2a2a; margin-bottom: 3rem;">
-      <span style="font-family: var(--font-mono); font-size: 13px; color: #888; letter-spacing: 0.08em;">
-        ~/<span style="color: var(--accent)">0xramsec</span>
+      <span style="font-family: var(--font-mono); font-size: 13px; color: #888; letter-spacing: 0.08em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+        ~/<span style="color: var(--accent)">{crumb}</span>
       </span>
       <ul style="display:flex; flex-wrap:wrap; gap:0.5rem 1.5rem; list-style:none;">
-        <li><a href="/" style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#888;">home</a></li>
-        <li><a href="/about" style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#888;">about</a></li>
-        <li><a href="/writing" style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#888;">writing</a></li>
-        <li><a href="/projects" style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#888;">projects</a></li>
-        <li><a href="/now" style="font-family:var(--font-mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#888;">now</a></li>
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              aria-current={isActive(link.href) ? 'page' : undefined}
+              style={`font-family:var(--font-mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:${isActive(link.href) ? 'var(--accent)' : '#888'};`}
+            >{link.label}</a>
+          </li>
+        ))}
       </ul>
     </nav>
 
