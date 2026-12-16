@@ -85,9 +85,9 @@ const extras = [
     <div class="block">
       <div class="label">the short version</div>
       <div class="bio">
-        <blockquote>Placeholder. Write two or three paragraphs in your own voice, then delete the quote marks. Where you're from and what pulled you toward security.</blockquote>
-        <blockquote>What you're good at, what you're trying to get better at, and the kind of team you want to join.</blockquote>
-        <blockquote>One thing about you that has nothing to do with a screen.</blockquote>
+        <p>I've been taking things apart for as long as I can remember. I've always been curious about how things work, and taking them apart was one way of finding out. I broke most of them along the way, but I guess the broken ones helped build who I am today.</p>
+        <p>At some point, it was time to choose a direction. I went down quite a few rabbit holes in tech, tried a bit of everything, and eventually found my way to cybersecurity. Turns out, breaking things and understanding how they work is an actual job.</p>
+        <p>I don't think there's anything wrong with not knowing something. The problem is choosing to stay that way. Whenever I set out to learn something, I never come out quite the same. There's a certain satisfaction in going from not knowing something, working your way through it, and finally knowing that you do. That's what I live for.</p>
       </div>
     </div>
 
@@ -190,7 +190,8 @@ const extras = [
   .block { margin-bottom:3rem; }
   .label { font-family:var(--font-mono); font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:#444; margin-bottom:1rem; }
 
-  .bio blockquote { border-left:2px solid #1D9E75; padding-left:1rem; color:#666; font-family:var(--font-serif); font-style:italic; line-height:1.8; margin:0 0 1.1rem; }
+  .bio p { color:#aaa; font-size:16px; line-height:1.8; margin:0 0 1.1rem; }
+  .bio p:last-child { margin-bottom:0; }
 
   .row { display:grid; grid-template-columns:110px 1fr; gap:1rem; padding:1rem 0; border-bottom:0.5px solid #1e1e1e; }
   .when { font-family:var(--font-mono); font-size:11px; color:#444; padding-top:3px; }
