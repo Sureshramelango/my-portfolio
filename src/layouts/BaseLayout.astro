@@ -1,9 +1,14 @@
 ---
-const { title = "0xramsec — Security & Writing" } = Astro.props;
+const { title } = Astro.props;
 
 // Current page, for the breadcrumb in the nav and the active menu link
 const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const crumb = pathname === '/' ? 'home' : pathname.slice(1);
+
+// Tab title: just the name on the homepage, "Page - SE" everywhere else
+const pageName = (title ?? '').replace(/\s+[—-]\s+0xramsec.*$/, '').trim()
+  || crumb.split('/')[0].replace(/^./, (c: string) => c.toUpperCase());
+const docTitle = pathname === '/' ? 'Sureshram Elango' : `${pageName} - SE`;
 const navLinks = [
   { href: '/', label: 'home' },
   { href: '/about', label: 'about' },
@@ -19,7 +24,7 @@ const isActive = (href: string) =>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sureshram Elango</title>
+  <title>{docTitle}</title>
   <style is:global>
   @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;1,400&display=swap');
 
