@@ -20,30 +20,38 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       <div class="now-section">
         <h2>Where I am</h2>
-        <p>Recently graduated with an MS in Cybersecurity and am looking to join the industry.</p>
-        <p>Working on becoming a better writer and publishing more of my thoughts and learnings.</p>
-        <p>Outside of that, reading, playing guitar and working towards a physical transformation.</p>
+        <ul>
+          <li>Recently graduated with an MS in Cybersecurity and am looking to join the industry.</li>
+          <li>Working on becoming a better writer and publishing more of my thoughts and learnings.</li>
+          <li>Outside of that, reading, playing guitar and working towards a physical transformation.</li>
+        </ul>
       </div>
 
       <div class="now-section">
         <h2>What I'm learning</h2>
-        <p>Exploring hands-on challenges on TryHackMe across offensive and defensive security, along with AI security.</p>
-        <p>Working through increasingly difficult machines on Hack The Box.</p>
-        <p>Participating in and training for CTFs through MetaCTF and pwn.college.</p>
+        <ul>
+          <li>Exploring hands-on challenges on TryHackMe across offensive and defensive security, along with AI security.</li>
+          <li>Working through increasingly difficult machines on Hack The Box.</li>
+          <li>Participating in and training for CTFs through MetaCTF and pwn.college.</li>
+        </ul>
       </div>
 
       <div class="now-section">
         <h2>What I'm building</h2>
-        <p>This portfolio to publish my thoughts and learnings. Built with Astro.</p>
-        <p>A Wazuh-based homelab with a local model to analyze alerts and investigate.</p>
-        <p>An ever-growing list of ideas, experiments and projects waiting to see the light of day.</p>
+        <ul>
+          <li>This portfolio to publish my thoughts and learnings. Built with Astro.</li>
+          <li>A Wazuh-based homelab with a local model to analyze alerts and investigate.</li>
+          <li>An ever-growing list of ideas, experiments and projects waiting to see the light of day.</li>
+        </ul>
       </div>
 
       <div class="now-section">
         <h2>Values</h2>
-        <p>I believe in staying curious, questioning everything and never settling.</p>
-        <p>I find meaning in building things to understand them in my own way.</p>
-        <p>I believe in continuous transformation; there’s always another road to travel, mountains to climb and maps to uncover.</p>
+        <ul>
+          <li>I believe in staying curious, questioning everything and never settling.</li>
+          <li>I find meaning in building things to understand them in my own way.</li>
+          <li>I believe in continuous transformation; there’s always another road to travel, mountains to climb and maps to uncover.</li>
+        </ul>
       </div>
 
       <div class="now-section">
@@ -75,7 +83,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     margin-bottom: 0.75rem;
     font-style: normal;
   }
-  .now-section p { margin: 0 0 0.75rem; }
-  .now-section p:last-child { margin-bottom: 0; }
+  .now-section p { margin: 0; }
+  .now-section ul { list-style: none; margin: 0; padding: 0; }
+  .now-section li { position: relative; padding-left: 1.25rem; margin-bottom: 0.6rem; }
+  .now-section li:last-child { margin-bottom: 0; }
+  .now-section li::before { content: '›'; position: absolute; left: 0; color: var(--accent); }
   .now-section a { color: #1D9E75; text-decoration: underline; text-underline-offset: 3px; }
 </style>
