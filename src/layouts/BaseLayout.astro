@@ -1,5 +1,5 @@
 ---
-const { title } = Astro.props;
+const { title, description = "A cybersecurity enthusiast driven by curiosity, exploring how systems work, breaking things, and learning something new along the way." } = Astro.props;
 
 // Current page, for the breadcrumb in the nav and the active menu link
 const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
@@ -9,6 +9,11 @@ const crumb = pathname === '/' ? 'home' : pathname.slice(1);
 const pageName = (title ?? '').replace(/\s+[—-]\s+0xramsec.*$/, '').trim()
   || crumb.split('/')[0].replace(/^./, (c: string) => c.toUpperCase());
 const docTitle = pathname === '/' ? 'Sureshram Elango' : `${pageName} - SE`;
+
+// Social preview (Open Graph / Twitter) values
+const shareTitle = pathname === '/' ? 'Sureshram Elango · Security Analyst' : `${pageName} · Sureshram Elango`;
+const canonicalUrl = new URL(pathname === '/' ? '/' : pathname, Astro.site).href;
+const imageUrl = new URL('/og-image.png', Astro.site).href;
 const navLinks = [
   { href: '/', label: 'home' },
   { href: '/about', label: 'about' },
@@ -25,6 +30,21 @@ const isActive = (href: string) =>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{docTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sureshram Elango" />
+  <meta property="og:title" content={shareTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={imageUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sureshram Elango, security analyst. Somewhere between breaking things and figuring them out." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={shareTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={imageUrl} />
   <style is:global>
   @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;1,400&display=swap');
 
