@@ -5,7 +5,7 @@ year: 2026
 role: "Solo project"
 tags: ["python", "pentesting"]
 order: 10
-# github: "https://github.com/0xramsec/your-repo"
+# github: "https://github.com/Sureshramelango/your-repo"
 draft: true
 ---
 
